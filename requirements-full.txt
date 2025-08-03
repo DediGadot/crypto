@@ -1,0 +1,14 @@
+# Full ML Dependencies - Includes all advanced features
+# Install requirements-core.txt first, then this file
+
+# Advanced ML Dependencies
+xgboost>=2.0.0
+lightgbm>=4.0.0
+
+# Deep Learning (choose one)
+# tensorflow>=2.15.0  # Uncomment for TensorFlow
+# torch>=2.0.0        # Uncomment for PyTorch
+
+# Technical Analysis (requires system TA-Lib installation)
+# ta-lib>=0.4.28      # Uncomment after installing system TA-Lib
+pandas-ta>=0.3.14b0

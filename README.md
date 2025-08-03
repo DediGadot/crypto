@@ -223,6 +223,71 @@ Data saved to: crypto_historical_data
 
 This project is open source and available under the MIT License.
 
+## Trading Simulation
+
+After training ML models with `run_ml_evaluation.sh`, you can simulate real trading scenarios:
+
+### Quick Start
+
+```bash
+# First, train the ML models
+./run_ml_evaluation.sh --coins 20 --algorithms all --tuning adaptive
+
+# Then run trading simulation
+./simulate_trading.sh --months 24 --charts
+```
+
+### Features
+
+- **Realistic Trading**: Simulates daily trades with market hours, fees, and minimum trade amounts
+- **Confidence-Based Allocation**: Position sizes based on ML model confidence scores
+- **Rolling 30-Day Periods**: Each month starts fresh with $1000 capital
+- **Comprehensive Metrics**: Sharpe ratio, max drawdown, win rate, profit factor
+- **Comparison Analysis**: Shows performance with/without fees vs buy-and-hold
+- **Detailed Reports**: Markdown formatted reports with charts and statistics
+
+### Usage Options
+
+```bash
+./simulate_trading.sh [OPTIONS]
+
+OPTIONS:
+    --months NUM        Number of months to simulate (default: 24)
+    --charts            Generate visualization charts
+    --output FILE       Output report filename (default: trading_simulation_report.md)
+    --help              Show help message
+
+EXAMPLES:
+    ./simulate_trading.sh                          # Run with defaults
+    ./simulate_trading.sh --months 12 --charts    # 12 months with charts
+    ./simulate_trading.sh --months 6 --output custom_report.md
+```
+
+### Trading Parameters
+
+- **Initial Capital**: $1000 per month
+- **Trading Fee**: 0.1% per trade
+- **Minimum Trade**: $10
+- **Max Position Size**: 25% of portfolio
+- **Market Hours**: 9 AM - 5 PM (weekdays only)
+
+### Output
+
+The simulation generates:
+- `trading_simulation_report.md`: Comprehensive performance report
+- `trading_charts/`: Visualization directory (if --charts used)
+  - `trading_performance.png`: Returns and portfolio value charts
+  - `returns_distribution.png`: Distribution of monthly returns
+
+### Report Contents
+
+- Executive summary with average returns
+- Monthly performance table
+- Risk metrics (Sharpe ratio, drawdown)
+- Trading patterns analysis
+- Best/worst period details
+- Comparison vs buy-and-hold strategy
+
 ## Disclaimer
 
 This tool is for educational and research purposes. Please respect CoinGecko's API terms of service and rate limits. Consider upgrading to a paid API plan for production use or high-frequency data collection.
